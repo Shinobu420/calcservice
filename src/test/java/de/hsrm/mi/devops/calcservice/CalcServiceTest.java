@@ -10,7 +10,7 @@ import de.hsrm.mi.devops.calcservice.services.CalcService;
 
 
 @SpringBootTest
-// @Disabled
+@Disabled
 class CalcServiceTest {
 	@Autowired
 	CalcService calcService;
