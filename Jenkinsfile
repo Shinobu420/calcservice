@@ -1,7 +1,7 @@
 pipeline {
     agent any
     environment {
-        FORGEJO_CREDENTIALS = 'forgejo-credentials' 
+        FORGEJO_CREDENTIALS = 'devops' 
     }
 
     stages {
@@ -15,7 +15,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 echo 'Building Docker Image using bootBuildImage...'
-                sh './gradlew bootBuildImage --imageName=${JOB_BASE_NAME}' 
+                sh './gradlew bootBuildImage --imageName=${JOB_BASE_NAME}'
             }
         }
 
