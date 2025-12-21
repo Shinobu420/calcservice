@@ -7,7 +7,7 @@ plugins {
 
 group = 'de.hsrm.mi.devops'
 version = '0.0.1-SNAPSHOT'
-description = 'addservice'
+description = 'calcservice'
 
 java {
     toolchain {
