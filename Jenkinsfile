@@ -15,7 +15,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 echo 'Building Docker Image using bootBuildImage...'
-                sh "./gradlew bootBuildImage --imageName=${GITEA_REPO_NAME}"
+                sh "./gradlew bootBuildImage --imageName=calcservice"
             }
         }
 
@@ -23,11 +23,11 @@ pipeline {
             steps {
                 script {
                     def registryUrl = 'devops0303.intern.mi.hs-rm.de:3000'
-                    def imagePath = "${registryUrl}/devops/${GITEA_REPO_NAME}:latest"
+                    def imagePath = "${registryUrl}/devops/calcservice:latest"
 
                     docker.withRegistry("http://${registryUrl}", env.FORGEJO_CREDENTIALS) {
-                        def myImage = docker.image("${GITEA_REPO_NAME}:latest")
-                        sh "docker tag ${GITEA_REPO_NAME}:latest ${imagePath}"
+                        def myImage = docker.image("calcservice:latest")
+                        sh "docker tag calcservice:latest ${imagePath}"
                         docker.image(imagePath).push()
                     }
                 }
