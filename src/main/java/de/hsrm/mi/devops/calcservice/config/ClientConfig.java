@@ -1,17 +1,16 @@
 package de.hsrm.mi.devops.calcservice.config;
 
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.service.registry.ImportHttpServices;
+
 import de.hsrm.mi.devops.calcservice.clients.AddClient;
 import de.hsrm.mi.devops.calcservice.clients.ConversionClient;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.web.client.RestClient;
-import org.springframework.web.client.support.RestClientAdapter;
-import org.springframework.web.service.invoker.HttpServiceProxyFactory;
 
 @Configuration
+@ImportHttpServices(value = AddClient.class, group = "addservice")
+@ImportHttpServices(value = ConversionClient.class, group = "conversionservice")
 public class ClientConfig {
-
+/* 
     @Bean
     public AddClient addClient(@Value("${addservice.url}") String url) {
         // Fix: Manually create the builder instead of injecting it
@@ -37,4 +36,5 @@ public class ClientConfig {
                 .build()
                 .createClient(ConversionClient.class);
     }
+                */
 }
