@@ -1,22 +1,27 @@
 package de.hsrm.mi.devops.calcservice.services;
 
-import de.hsrm.mi.devops.calcservice.clients.AddClient;
-import de.hsrm.mi.devops.calcservice.clients.ConversionClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
+import de.hsrm.mi.devops.calcservice.clients.AddClient;
+import de.hsrm.mi.devops.calcservice.clients.ConversionClient;
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
 
 @Service
 public class CalcServiceImpl implements CalcService {
 
     private final AddClient addClient;
     private final ConversionClient conversionClient;
+    private final Counter laengenZaehler;
 
     @Value("${troedelfaktor:0}")
     private int troedelfaktor;
 
-    public CalcServiceImpl(AddClient addClient, ConversionClient conversionClient) {
+    public CalcServiceImpl(AddClient addClient, ConversionClient conversionClient, MeterRegistry registry) {
         this.addClient = addClient;
         this.conversionClient = conversionClient;
+        this.laengenZaehler = Counter.builder("listsumparamlaenge").register(registry);
     }
 
     @Override
@@ -28,6 +33,7 @@ public class CalcServiceImpl implements CalcService {
         try {
             // Split by whitespace
             String[] romans = roemnums.trim().split("\\s+");
+            laengenZaehler.increment(romans.length);
             int currentSum = 0;
 
             for (String roman : romans) {
