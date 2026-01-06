@@ -59,7 +59,6 @@ public class CalcServiceImpl implements CalcService {
             return result;
 
         } catch (Exception e) {
-            // Requirement: Map external errors to CalcException
             throw new CalcException("Calculation failed: " + e.getMessage());
         }
     }
