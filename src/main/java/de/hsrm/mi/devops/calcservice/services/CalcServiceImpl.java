@@ -31,23 +31,17 @@ public class CalcServiceImpl implements CalcService {
         }
 
         try {
-            // Split by whitespace
             String[] romans = roemnums.trim().split("\\s+");
             laengenZaehler.increment(romans.length);
             int currentSum = 0;
 
             for (String roman : romans) {
-                // 1. Convert to decimal using ConversionService
                 int val = conversionClient.fromRoman(roman);
-
-                // 2. Add using AddService (Do not add locally with +)
                 currentSum = addClient.add(currentSum, val);
             }
 
-            // 3. Convert result back using ConversionService
             String result = conversionClient.toRoman(currentSum);
 
-            // 4. Delay logic: count of numbers * troedelfaktor
             if (troedelfaktor > 0) {
                 long delay = (long) romans.length * troedelfaktor;
                 try {

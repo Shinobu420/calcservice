@@ -13,7 +13,6 @@ public class ClientConfig {
 /* 
     @Bean
     public AddClient addClient(@Value("${addservice.url}") String url) {
-        // Fix: Manually create the builder instead of injecting it
         RestClient client = RestClient.builder()
                 .baseUrl(url)
                 .build();
@@ -26,7 +25,6 @@ public class ClientConfig {
 
     @Bean
     public ConversionClient conversionClient(@Value("${conversionservice.url}") String url) {
-        // Fix: Manually create the builder instead of injecting it
         RestClient client = RestClient.builder()
                 .baseUrl(url)
                 .build();
