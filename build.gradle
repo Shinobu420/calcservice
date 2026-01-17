@@ -7,7 +7,7 @@ plugins {
 }
 
 group = 'de.hsrm.mi.devops'
-version = '0.0.12'
+version = '0.0.13'
 description = 'calcservice'
 
 java {
