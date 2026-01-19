@@ -38,7 +38,7 @@ dependencies {
     implementation 'io.opentelemetry:opentelemetry-exporter-otlp'
     implementation 'io.opentelemetry.instrumentation:opentelemetry-spring-boot-starter'
     implementation 'org.springframework.retry:spring-retry:2.0.12'
-    implementation 'org.springframework.aop:spring-aop:3.5.9'
+    implementation 'org.springframework:spring-aspects'
 }
 
 publishing {
