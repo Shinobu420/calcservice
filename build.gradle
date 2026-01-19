@@ -7,7 +7,7 @@ plugins {
 }
 
 group = 'de.hsrm.mi.devops'
-version = '0.0.13'
+version = '0.0.14'
 description = 'calcservice'
 
 java {
@@ -37,6 +37,8 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-micrometer-metrics'
     implementation 'io.opentelemetry:opentelemetry-exporter-otlp'
     implementation 'io.opentelemetry.instrumentation:opentelemetry-spring-boot-starter'
+    implementation 'org.springframework.retry:spring-retry:2.0.12'
+    implementation 'org.springframework.aop:spring-aop:3.5.9'
 }
 
 publishing {
